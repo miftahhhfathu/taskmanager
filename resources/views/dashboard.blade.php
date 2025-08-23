@@ -18,7 +18,7 @@
                             <div class="card-body">
                                 <h5 class="card-title">Proyek</h5>
                                 <p class="card-text">Kelola daftar proyek yang sedang dikerjakan.</p>
-                                <a href="#" class="btn btn-outline-primary btn-sm">Lihat Proyek</a>
+                                <a href="{{ route('projects.index') }}" class="btn btn-outline-primary btn-sm">Lihat Proyek</a>
                             </div>
                         </div>
                     </div>
@@ -27,7 +27,7 @@
                             <div class="card-body">
                                 <h5 class="card-title">Tugas</h5>
                                 <p class="card-text">Buat dan pantau tugas tim kamu.</p>
-                                <a href="#" class="btn btn-outline-success btn-sm">Lihat Tugas</a>
+                                <a href="{{ route('tasks.index') }}" class="btn btn-outline-success btn-sm">Lihat Tugas</a>
                             </div>
                         </div>
                     </div>
@@ -36,7 +36,7 @@
                             <div class="card-body">
                                 <h5 class="card-title">Anggota</h5>
                                 <p class="card-text">Atur anggota tim yang terlibat dalam proyek.</p>
-                                <a href="#" class="btn btn-outline-warning btn-sm">Lihat Anggota</a>
+                                <a href="{{ route('users.index') }}" class="btn btn-outline-warning btn-sm">Lihat Anggota</a>
                             </div>
                         </div>
                     </div>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Proyek</title>
+    <!-- Memuat Tailwind CSS dari CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Menggunakan font Inter sebagai default */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style tambahan untuk tabel agar lebih rapi */
+        th, td {
+            padding: 12px 16px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Kontainer Utama -->
+    <div class="w-full max-w-5xl bg-white rounded-lg shadow-lg overflow-hidden">
+
+        <!-- Header Biru -->
+        <header class="bg-blue-600 p-6">
+            <h1 class="text-3xl font-bold text-white">Daftar Proyek</h1>
+        </header>
+
+        <!-- Konten Utama -->
+        <main class="p-8">
+            
+            {{-- Notifikasi Pesan Sukses --}}
+            @if (session('success'))
+                <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
+                    <span class="block sm:inline">{{ session('success') }}</span>
+                </div>
+            @endif
+
+            <!-- Tombol Tambah Proyek -->
+            <div class="mb-6">
+                {{-- Link tombol sudah diperbarui --}}
+                <a href="{{ route('projects.create') }}" class="inline-block bg-blue-600 text-white font-semibold py-2 px-5 rounded-lg hover:bg-blue-700 transition-colors">
+                    + Tambah Proyek Baru
+                </a>
+            </div>
+
+            <!-- Tabel Daftar Proyek -->
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white border border-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="text-left text-sm font-semibold text-gray-600 uppercase tracking-wider">Nama Proyek</th>
+                            <th class="text-left text-sm font-semibold text-gray-600 uppercase tracking-wider">Deskripsi</th>
+                            <th class="text-left text-sm font-semibold text-gray-600 uppercase tracking-wider">Deadline</th>
+                            <th class="text-left text-sm font-semibold text-gray-600 uppercase tracking-wider">Status</th>
+                            <th class="text-left text-sm font-semibold text-gray-600 uppercase tracking-wider">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-700">
+                        {{-- Loop ini akan menampilkan data dari controller --}}
+                        @forelse ($projects as $project)
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="font-medium">{{ $project->name }}</td>
+                            <td>{{ $project->description }}</td>
+                            <td>{{ $project->deadline }}</td>
+                            <td>
+                                <span class="px-3 py-1 text-xs font-semibold rounded-full 
+                                    @if($project->status == 'Selesai') bg-green-100 text-green-800 
+                                    @elseif($project->status == 'Tertunda') bg-yellow-100 text-yellow-800 
+                                    @else bg-blue-100 text-blue-800 @endif">
+                                    {{ $project->status }}
+                                </span>
+                            </td>
+                            <td class="flex items-center space-x-2">
+                                <a href="#" class="text-yellow-500 hover:text-yellow-700 font-medium">Edit</a>
+                                <a href="#" class="text-red-500 hover:text-red-700 font-medium">Hapus</a>
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="5" class="text-center py-8 text-gray-500">
+                                Belum ada proyek yang ditambahkan.
+                            </td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="border-t border-gray-200 px-8 py-4 text-right">
+             <p class="text-gray-500 text-sm">
+                © 2025 Task Manager
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
