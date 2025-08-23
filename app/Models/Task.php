@@ -1,7 +1,25 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
 class Task extends Model
 {
-    protected $fillable = ['project_id','user_id','title','description','deadline','status','progress'];
+    use HasFactory;
 
+    // Tentukan kolom yang boleh diisi
+    protected $fillable = [
+        'name',
+        'description',
+        'deadline',
+        'status',
+        'project_id',
+        'user_id',
+    ];
+
+    // Definisikan relasi: Satu tugas milik satu proyek
     public function project()
     {
         return $this->belongsTo(Project::class);

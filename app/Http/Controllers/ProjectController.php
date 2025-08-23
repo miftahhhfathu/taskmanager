@@ -12,32 +12,23 @@ class ProjectController extends Controller
      */
     public function index()
     {
-        // Ini biarkan saja, sudah benar
         $projects = Project::all();
         return view('projects.index', compact('projects'));
     }
 
     /**
      * Show the form for creating a new resource.
-     * =============================================
-     * UBAH METHOD INI
-     * =============================================
      */
     public function create()
     {
-        // Method ini hanya bertugas untuk menampilkan file view yang tadi Anda buat
         return view('projects.create');
     }
 
     /**
      * Store a newly created resource in storage.
-     * =============================================
-     * UBAH METHOD INI
-     * =============================================
      */
     public function store(Request $request)
     {
-        // 1. Lakukan validasi pada data yang dikirim dari form
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string',
@@ -45,11 +36,8 @@ class ProjectController extends Controller
             'status' => 'required|string',
         ]);
 
-        // 2. Jika validasi berhasil, simpan data ke database
         Project::create($validatedData);
 
-        // 3. Setelah disimpan, arahkan pengguna kembali ke halaman daftar proyek
-        //    dan kirim pesan 'success'
         return redirect()->route('projects.index')
                          ->with('success', 'Proyek baru berhasil ditambahkan!');
     }
@@ -67,7 +55,8 @@ class ProjectController extends Controller
      */
     public function edit(Project $project)
     {
-        //
+        // Mengirim data proyek yang akan diedit ke view 'projects.edit'
+        return view('projects.edit', compact('project'));
     }
 
     /**
@@ -75,7 +64,20 @@ class ProjectController extends Controller
      */
     public function update(Request $request, Project $project)
     {
-        //
+        // Validasi data yang masuk dari form edit
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required|string',
+            'deadline' => 'required|date',
+            'status' => 'required|string',
+        ]);
+
+        // Update data proyek di database
+        $project->update($validatedData);
+
+        // Redirect kembali ke halaman daftar proyek dengan pesan sukses
+        return redirect()->route('projects.index')
+                         ->with('success', 'Proyek berhasil diperbarui!');
     }
 
     /**
@@ -83,6 +85,9 @@ class ProjectController extends Controller
      */
     public function destroy(Project $project)
     {
-        //
+        $project->delete();
+
+        return redirect()->route('projects.index')
+                         ->with('success', 'Proyek berhasil dihapus!');
     }
 }

@@ -26,8 +26,12 @@
     <div class="w-full max-w-5xl bg-white rounded-lg shadow-lg overflow-hidden">
 
         <!-- Header Biru -->
-        <header class="bg-blue-600 p-6">
+        <header class="bg-blue-600 p-6 flex justify-between items-center">
             <h1 class="text-3xl font-bold text-white">Daftar Proyek</h1>
+            {{-- Tombol Kembali ke Dashboard --}}
+            <a href="/dashboard" class="text-blue-100 hover:text-white font-medium transition-colors">
+                &larr; Kembali ke Dashboard
+            </a>
         </header>
 
         <!-- Konten Utama -->
@@ -42,7 +46,6 @@
 
             <!-- Tombol Tambah Proyek -->
             <div class="mb-6">
-                {{-- Link tombol sudah diperbarui --}}
                 <a href="{{ route('projects.create') }}" class="inline-block bg-blue-600 text-white font-semibold py-2 px-5 rounded-lg hover:bg-blue-700 transition-colors">
                     + Tambah Proyek Baru
                 </a>
@@ -61,7 +64,6 @@
                         </tr>
                     </thead>
                     <tbody class="text-gray-700">
-                        {{-- Loop ini akan menampilkan data dari controller --}}
                         @forelse ($projects as $project)
                         <tr class="border-b hover:bg-gray-50">
                             <td class="font-medium">{{ $project->name }}</td>
@@ -69,15 +71,19 @@
                             <td>{{ $project->deadline }}</td>
                             <td>
                                 <span class="px-3 py-1 text-xs font-semibold rounded-full 
-                                    @if($project->status == 'Selesai') bg-green-100 text-green-800 
-                                    @elseif($project->status == 'Tertunda') bg-yellow-100 text-yellow-800 
+                                    @if($project->status == 'completed') bg-green-100 text-green-800 
+                                    @elseif($project->status == 'pending') bg-yellow-100 text-yellow-800 
                                     @else bg-blue-100 text-blue-800 @endif">
-                                    {{ $project->status }}
+                                    {{ str_replace('_', ' ', ucfirst($project->status)) }}
                                 </span>
                             </td>
-                            <td class="flex items-center space-x-2">
-                                <a href="#" class="text-yellow-500 hover:text-yellow-700 font-medium">Edit</a>
-                                <a href="#" class="text-red-500 hover:text-red-700 font-medium">Hapus</a>
+                            <td class="flex items-center space-x-4">
+                                <a href="{{ route('projects.edit', $project->id) }}" class="text-yellow-500 hover:text-yellow-700 font-medium">Edit</a>
+                                <form action="{{ route('projects.destroy', $project->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus proyek ini?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-red-500 hover:text-red-700 font-medium">Hapus</button>
+                                </form>
                             </td>
                         </tr>
                         @empty
