@@ -9,10 +9,9 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // --- REGISTRASI ---
     public function showRegister()
     {
-        return view('auth.register'); // Anda perlu membuat view ini
+        return view('auth.register');
     }
 
     public function register(Request $request)
@@ -29,15 +28,12 @@ class AuthController extends Controller
             'password' => Hash::make($validatedData['password']),
         ]);
 
-        Auth::login($user);
-
-        return redirect('/dashboard');
+        return redirect()->route('login')->with('success', 'Registrasi berhasil, silakan login.');
     }
 
-    // --- LOGIN ---
     public function showLogin()
     {
-        return view('auth.login'); // Anda perlu membuat view ini
+        return view('auth.login');
     }
 
     public function login(Request $request)
@@ -57,7 +53,6 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
-    // --- LOGOUT ---
     public function logout(Request $request)
     {
         Auth::logout();

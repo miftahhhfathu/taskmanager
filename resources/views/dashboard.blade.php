@@ -19,11 +19,10 @@
 
         <main class="p-8">
             <p class="text-lg text-gray-700 mb-8">
-                Selamat datang di <strong>Task Management System</strong> 🎯
+                Selamat datang di <strong>Task Management System</strong>
             </p>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                <!-- Kartu Proyek -->
                 <div class="border border-gray-200 rounded-lg p-6 flex flex-col items-center justify-between hover:shadow-md transition-shadow">
                     <div>
                         <h3 class="text-xl font-semibold text-gray-800 mb-2">Proyek</h3>
@@ -34,7 +33,6 @@
                     </a>
                 </div>
 
-                <!-- Kartu Tugas -->
                 <div class="border border-gray-200 rounded-lg p-6 flex flex-col items-center justify-between hover:shadow-md transition-shadow">
                     <div>
                         <h3 class="text-xl font-semibold text-gray-800 mb-2">Tugas</h3>
@@ -45,7 +43,6 @@
                     </a>
                 </div>
 
-                <!-- Kartu Anggota -->
                 <div class="border border-gray-200 rounded-lg p-6 flex flex-col items-center justify-between hover:shadow-md transition-shadow">
                     <div>
                         <h3 class="text-xl font-semibold text-gray-800 mb-2">Anggota</h3>
@@ -60,7 +57,6 @@
 
         <footer class="border-t border-gray-200 px-8 py-4">
             <div class="flex justify-between items-center">
-                <!-- Tombol Logout diubah menjadi Form -->
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="bg-red-600 text-white font-semibold py-2 px-5 rounded-lg hover:bg-red-700 transition-colors">

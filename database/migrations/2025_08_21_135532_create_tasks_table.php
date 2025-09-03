@@ -13,8 +13,9 @@
         {
             Schema::create('tasks', function (Blueprint $table) {
                 $table->id();
-                $table->foreignId('project_id')->constrained()->onDelete('cascade'); // Relasi ke tabel projects
-                $table->string('name'); // <-- INI KOLOM YANG HILANG
+                $table->foreignId('project_id')->constrained()->onDelete('cascade');
+                $table->foreignId('user_id')->constrained()->onDelete('cascade'); // tambahin ini
+                $table->string('name');
                 $table->text('description')->nullable();
                 $table->date('deadline')->nullable();
                 $table->enum('status', ['pending', 'in_progress', 'completed'])->default('pending');
